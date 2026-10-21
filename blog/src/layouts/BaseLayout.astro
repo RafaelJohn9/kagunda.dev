@@ -38,6 +38,18 @@ const imageURL = new URL(ogImage, Astro.site);
         const saved = localStorage.getItem("theme");
         if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
       } catch {}
+
+      // Seasonal overlay: Halloween from Oct 15 through Nov 1. "?season=halloween"
+      // forces it on and "?season=off" forces it off, for previewing.
+      try {
+        const forced = new URLSearchParams(location.search).get("season");
+        const now = new Date();
+        const m = now.getMonth(), d = now.getDate();
+        const inSeason = (m === 9 && d >= 15) || (m === 10 && d === 1);
+        if (forced === "halloween" || (forced !== "off" && inSeason)) {
+          document.documentElement.dataset.season = "halloween";
+        }
+      } catch {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="John Kagunda" />
@@ -110,6 +122,27 @@ const imageURL = new URL(ogImage, Astro.site);
               localStorage.setItem("theme", newTheme);
             } catch {}
           });
+        }
+
+        // Halloween: a few bats drifting across the page
+        if (
+          root.dataset.season === "halloween" &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          const sky = document.createElement("div");
+          sky.className = "halloween-sky";
+          sky.setAttribute("aria-hidden", "true");
+          for (let i = 0; i < 5; i++) {
+            const bat = document.createElement("span");
+            bat.className = "halloween-bat";
+            bat.textContent = "🦇";
+            bat.style.setProperty("--top", `${8 + Math.random() * 55}vh`);
+            bat.style.setProperty("--size", `${1 + Math.random() * 1.1}rem`);
+            bat.style.setProperty("--dur", `${18 + Math.random() * 18}s`);
+            bat.style.setProperty("--delay", `${-Math.random() * 30}s`);
+            sky.appendChild(bat);
+          }
+          document.body.appendChild(sky);
         }
 
         // Mobile Menu
@@ -637,5 +670,125 @@ const imageURL = new URL(ogImage, Astro.site);
     }
   }
 
-  
+
+  /* Halloween overlay (set by the inline script in <head>). Layers on top of
+     the light/dark toggle, so both keep working. */
+  [data-season="halloween"] {
+    --bg-color: #fff3e2;
+    --text-color: #3d2a40;
+    --heading-color: #c2410c;
+    --accent-color: #d9650b;
+    --card-bg-color: #ffe9c9;
+    --border-color: #f0c391;
+    --coffee-stain-1: rgba(234, 120, 20, 0.12);
+    --coffee-stain-2: rgba(124, 58, 175, 0.08);
+    --coffee-stain-3: rgba(234, 120, 20, 0.07);
+    --coffee-stain-4: rgba(124, 58, 175, 0.06);
+    --coffee-stain-5: rgba(234, 120, 20, 0.04);
+  }
+
+  [data-season="halloween"][data-theme="dark"] {
+    --bg-color: #120d18;
+    --text-color: #e6dcee;
+    --heading-color: #ff8a1f;
+    --accent-color: #ff9f43;
+    --card-bg-color: #1e1527;
+    --border-color: #3f2c52;
+    --coffee-stain-1: rgba(255, 120, 20, 0.16);
+    --coffee-stain-2: rgba(140, 70, 200, 0.16);
+    --coffee-stain-3: rgba(255, 120, 20, 0.1);
+    --coffee-stain-4: rgba(140, 70, 200, 0.1);
+    --coffee-stain-5: rgba(255, 120, 20, 0.06);
+  }
+
+  [data-season="halloween"] ::selection {
+    background: #ff8a1f;
+    color: #120d18;
+  }
+
+  [data-season="halloween"] .logo a::before {
+    content: "🎃";
+    display: inline-block;
+    margin-right: 0.35em;
+    font-size: 0.85em;
+    transform-origin: 50% 90%;
+    animation: halloween-wobble 4s ease-in-out infinite;
+  }
+
+  [data-season="halloween"][data-theme="dark"] h1,
+  [data-season="halloween"][data-theme="dark"] .logo a {
+    text-shadow: 0 0 18px rgba(255, 138, 31, 0.35);
+  }
+
+  /* cobweb in the top-left corner */
+  html[data-season="halloween"]::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    pointer-events: none;
+    opacity: 0.35;
+    background:
+      repeating-radial-gradient(
+        circle at 0 0,
+        transparent 0 17px,
+        var(--text-color) 17px 18px
+      ),
+      conic-gradient(
+        from 0deg at 0 0,
+        transparent 0 14deg,
+        var(--text-color) 14deg 15deg,
+        transparent 15deg 44deg,
+        var(--text-color) 44deg 45deg,
+        transparent 45deg 74deg,
+        var(--text-color) 74deg 75deg,
+        transparent 75deg 90deg
+      );
+    -webkit-mask-image: radial-gradient(circle at 0 0, #000 0 100px, transparent 120px);
+    mask-image: radial-gradient(circle at 0 0, #000 0 100px, transparent 120px);
+    background-blend-mode: normal;
+    z-index: 1001;
+  }
+
+  .halloween-sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .halloween-bat {
+    position: absolute;
+    top: var(--top);
+    left: -3rem;
+    font-size: var(--size);
+    opacity: 0.8;
+    animation:
+      halloween-fly var(--dur) linear var(--delay) infinite,
+      halloween-flap 0.5s ease-in-out infinite;
+  }
+
+  @keyframes halloween-fly {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(100vw + 6rem)); }
+  }
+
+  @keyframes halloween-flap {
+    0%, 100% { margin-top: 0; scale: 1 1; }
+    50% { margin-top: -14px; scale: 1 0.7; }
+  }
+
+  @keyframes halloween-wobble {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-season="halloween"] .logo a::before {
+      animation: none;
+    }
+  }
 </style>
