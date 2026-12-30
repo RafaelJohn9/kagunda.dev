@@ -35,6 +35,55 @@ const PROJECTS = [
   },
 ];
 
+const EXPERIENCE = [
+  { role: 'Software Engineer', org: 'ByteBarn', href: 'https://bytebarn.org', when: 'Aug 2025 – now', did: [
+    "Lead development of mpesakit, a typed Python SDK for Safaricom's M-Pesa API: sync and async clients, callbacks, token handling and retries.",
+    'Built most of the FastAPI backend for Jamili, a courier delivery platform: authentication, role-based access, delivery workflows, caching, email notifications and tests.',
+    'Built a point-of-sale system for Kenyan businesses with invoicing, payment history and financial reports (Rust, React, SQLite, PostgreSQL sync server).',
+  ] },
+  { role: 'Lead Developer and Chairperson', org: "MUT Tech Community, Murang'a University of Technology", href: 'https://mutlabs.tech', when: 'Jul 2025 – now', did: [
+    'Built the community platform almost single-handedly: a FastAPI and PostgreSQL API with a Next.js web app, deployed with Docker Compose behind Caddy.',
+    'It runs courses with quizzes and capstones, events with registration and check-in, projects, challenges, forms and an admin area with roles and an audit log.',
+    'Added M-Pesa STK Push payments, Google sign-in, GitHub account linking with organisation invites, and email.',
+  ] },
+  { role: 'Team Lead, VR Application Development', org: 'EdTech Innovation Project', when: 'Apr – Jun 2025', did: [
+    'Led a team of more than five engineers and designers on a gamified VR physics app that reached the investor pitch finals.',
+  ] },
+  { role: 'Software Engineer', org: 'Swarmauri (AI SDK, remote)', href: 'https://swarmauri.com', when: 'Aug 2024 – Apr 2025', did: [
+    'Improved modularity and performance of the Python AI SDK by 40% and refactored its vector stores and tool interfaces.',
+    'Built GitHub Actions pipelines and tests that reduced deployment failures by 60%.',
+    'Delivered multi-message support, a Code Extractor tool and Stripe payments, and moved HTTP calls from requests to httpx.',
+  ] },
+  { role: 'Freelance Software and AI Engineer', org: 'Independent clients, remote', when: 'Jul 2023 – Jun 2024', did: [
+    'Delivered more than ten web applications and data pipelines for academic and research clients.',
+    'Improved ML model accuracy by 30% with PhD researchers and cut computation time by 35%.',
+  ] },
+];
+
+const merged = (repo: string) => `https://github.com/${repo}/pulls?q=is%3Apr+is%3Amerged+author%3ARafaelJohn9`;
+const OPEN_SOURCE = [
+  { name: 'Ruff', href: merged('astral-sh/ruff'), did: 'Added lint rule RUF077 and made rules easier to find.' },
+  { name: 'Mozilla Pontoon', href: merged('mozilla/pontoon'), did: 'Log rotation, a historical data migration, the account-disabled page and a database restore fix.' },
+  { name: 'Haystack', href: merged('deepset-ai/haystack'), did: 'A return_embedding option in the in-memory document store and clearer error messages.' },
+  { name: 'Swarmauri SDK', href: merged('swarmauri/swarmauri-sdk'), did: 'HTTP handling, vector stores and tooling.' },
+  { name: 'git-scm.com', href: merged('git/git-scm.com'), did: 'jQuery upgrade and screenshot tests for the Git website.' },
+  { name: 'Brie', href: merged('briehq/brie-extension'), did: 'Browser extension bug and CI fixes.' },
+  { name: 'Canonical Rockcraft', href: merged('canonical/rockcraft'), did: 'A fix to the command-line tool.' },
+];
+
+const SKILLS = [
+  { group: 'Python', items: ['Python', 'FastAPI', 'Django', 'Flask', 'SQLAlchemy', 'Alembic', 'Pydantic', 'asyncio', 'pytest'] },
+  { group: 'APIs and payments', items: ['REST API design', 'M-Pesa Daraja', 'Stripe', 'OAuth', 'Webhooks'] },
+  { group: 'Data', items: ['PostgreSQL', 'Redis', 'SQLite', 'MySQL', 'MongoDB'] },
+  { group: 'Delivery', items: ['Git', 'Docker', 'GitHub Actions', 'CI/CD', 'Linux', 'Caddy', 'Code review'] },
+  { group: 'Also', items: ['Rust', 'TypeScript', 'Kotlin', 'Bash'] },
+];
+
+const AWARDS = [
+  { place: '2nd place overall', event: 'GreenTech Hackathon 2026', note: 'Team Bora Chakula, with Harvest Link: connecting farmers with buyers before harvest. Organised by Strathmore University\'s @iLabAfrica with Oracle.' },
+  { place: 'Winner, Business category', event: 'JKUAT Hackathon 2025', note: 'With my team, for OptiBiz AI.', href: '/blog/writings/optibiz-ai' },
+];
+
 const CONTACTS = [
   { label: 'CV', value: 'Download PDF', href: '/cv.pdf' },
   { label: 'Email', value: 'john@kagunda.dev', href: 'mailto:john@kagunda.dev' },
@@ -46,7 +95,7 @@ const CONTACTS = [
 
 <BaseLayout
   title="About"
-  description="John Kagunda builds developer tools and offline-first software in Kenya, and writes about how things actually work."
+  description="John Kagunda is a software engineer in Nairobi: experience, projects, open source, skills and awards."
 >
   <Header />
 
@@ -55,7 +104,16 @@ const CONTACTS = [
       <div class="container">
         <p class="ex-libris">Ex libris</p>
         <h1>John Kagunda</h1>
+        <p class="job-title">Software Engineer · Nairobi, Kenya (UTC+3), open to remote roles</p>
         <p class="tagline">Quiet by default. Responsive when it counts.</p>
+        <nav class="jump" aria-label="On this page">
+          <a href="#experience">💼 Experience</a>
+          <a href="#projects">🧰 Projects</a>
+          <a href="#open-source">🌍 Open source</a>
+          <a href="#skills">🛠 Skills</a>
+          <a href="#awards">🏆 Awards</a>
+          <a href="#say-hello">✉️ Contact</a>
+        </nav>
       </div>
     </section>
 
@@ -87,7 +145,19 @@ const CONTACTS = [
           </p>
         </div>
 
-        <h2>Currently brewing</h2>
+        <h2 id="experience">💼 Experience</h2>
+        <ol class="timeline">
+          {EXPERIENCE.map((e) => (
+            <li>
+              <p class="when">{e.when}</p>
+              <h3>{e.role}</h3>
+              <p class="org">{e.href ? <a href={e.href}>{e.org}</a> : e.org}</p>
+              <ul>{e.did.map((d) => <li>{d}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+
+        <h2 id="projects">🧰 Currently brewing</h2>
         <ul class="projects">
           {PROJECTS.map((p) => (
             <li>
@@ -101,6 +171,41 @@ const CONTACTS = [
               </a>
             </li>
           ))}
+        </ul>
+
+        <h2 id="open-source">🌍 Merged open source</h2>
+        <ul class="plain">
+          {OPEN_SOURCE.map((o) => (
+            <li><a href={o.href}>{o.name}</a> <span>{o.did}</span></li>
+          ))}
+        </ul>
+
+        <h2 id="skills">🛠 Skills</h2>
+        <dl class="skills">
+          {SKILLS.map((g) => (
+            <div>
+              <dt>{g.group}</dt>
+              <dd>{g.items.map((i) => <span>{i}</span>)}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h2 id="awards">🏆 Awards</h2>
+        <ul class="plain">
+          {AWARDS.map((a) => (
+            <li>
+              <strong>{a.place}</strong> · {a.href ? <a href={a.href}>{a.event}</a> : a.event}
+              <span>{a.note}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2>🎓 Education</h2>
+        <ul class="plain">
+          <li>
+            <strong>ALX Software Engineering</strong> · 12-month programme, Back-end specialisation, April 2024
+            <a href="https://savanna.alxafrica.com/certificates/TLNH3ycxfp">View certificate</a>
+          </li>
         </ul>
 
         <h2 class="mono">~/.config</h2>
@@ -282,6 +387,120 @@ const CONTACTS = [
   .dotfile .v { color: #a9c8a0; }
   .dotfile .s { color: #e0b089; }
 
+
+  .job-title {
+    font-weight: 700;
+    color: var(--heading-color);
+    margin-bottom: 6px;
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 0 16px;
+  }
+
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg-color);
+    color: var(--heading-color);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .about h2 {
+    scroll-margin-top: 20px;
+  }
+
+  .timeline,
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .timeline > li {
+    padding: 0 0 26px 18px;
+    border-left: 2px solid var(--border-color);
+  }
+
+  .timeline h3 {
+    font-size: 1.15rem;
+    color: var(--heading-color);
+    margin: 0;
+  }
+
+  .when {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+  }
+
+  .org {
+    margin: 0 0 8px;
+    font-style: italic;
+  }
+
+  .timeline ul {
+    margin: 0;
+    padding-left: 18px;
+    line-height: 1.7;
+  }
+
+  .timeline a,
+  .plain a {
+    color: var(--heading-color);
+    text-underline-offset: 3px;
+  }
+
+  .plain li {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .plain span {
+    display: block;
+    line-height: 1.6;
+  }
+
+  .plain > li > a {
+    font-weight: 700;
+  }
+
+  .skills div {
+    margin-bottom: 16px;
+  }
+
+  .skills dt {
+    font-weight: 700;
+    color: var(--heading-color);
+    margin-bottom: 8px;
+  }
+
+  .skills dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .skills span {
+    padding: 5px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--card-bg-color);
+    font-size: 0.9rem;
+  }
 
   .about h2 {
     margin: 60px 0 22px;
