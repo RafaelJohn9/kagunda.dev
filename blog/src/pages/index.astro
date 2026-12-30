@@ -19,6 +19,27 @@ const sortedPosts = allBlogPosts.sort((a, b) =>
 );
 
 
+const WORK = [
+  {
+    name: 'mpesakit',
+    href: 'https://github.com/Byte-Barn/mpesakit',
+    blurb: "A typed Python SDK for Safaricom's M-Pesa API, with sync and async clients. I lead its development.",
+    proof: 'Published on PyPI · tests, CI and docs',
+  },
+  {
+    name: 'gitcraft',
+    href: 'https://github.com/Byte-Barn/gitcraft',
+    blurb: 'A Rust command-line tool that adds licences, .gitignores and issue templates to a repository.',
+    proof: 'Published on crates.io',
+  },
+  {
+    name: 'Open source',
+    href: 'https://github.com/search?q=is%3Apr+is%3Amerged+author%3ARafaelJohn9&type=pullrequests',
+    blurb: 'Merged changes in large codebases I did not write.',
+    proof: 'Ruff · Haystack · Mozilla Pontoon',
+  },
+];
+
 const folders = await getFolders();
 
 // Posts that don't belong to a folder yet
@@ -34,6 +55,24 @@ const allTags = [...new Set(allBlogPosts.flatMap(post => post.data.tags))];
   <main>
     <Hero />
     
+    <section id="featured-work">
+      <div class="container">
+        <h2>Featured work</h2>
+        <ul class="work">
+          {WORK.map((w) => (
+            <li>
+              <a href={w.href}>
+                <span class="work-name">{w.name}</span>
+                <span>{w.blurb}</span>
+                <span class="work-proof">{w.proof}</span>
+                <span class="work-link">See the code →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
     <section id="latest-articles">
       <div class="container">
         <h2>From My Desk</h2>
@@ -95,6 +134,56 @@ const allTags = [...new Set(allBlogPosts.flatMap(post => post.data.tags))];
 </BaseLayout>
 
 <style>
+  #featured-work h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+  }
+
+  .work {
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  .work a {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg-color);
+    color: var(--text-color);
+    text-decoration: none;
+  }
+
+  .work a:hover {
+    border-color: var(--accent-color);
+  }
+
+  .work-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--heading-color);
+  }
+
+  .work-proof,
+  .work-link {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .work-link {
+    margin-top: auto;
+    color: var(--accent-color);
+  }
+
   #latest-articles h2 {
     text-align: center;
     font-size: 2.5rem;

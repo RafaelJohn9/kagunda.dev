@@ -14,11 +14,23 @@
 "
 >
   <div class="container hero-content">
-    <h1 style="color:#d4a76a;">Next Chapter in Software Engineering</h1>
-    <p style="color:#fff; font-size:25px;">
-      Chapters of ideas being born, and a few already being lived.
-    </p>
-    <a href="#latest-articles" class="cta-button">Read With Me</a>
+    <h1 style="color:#d4a76a;">John Kagunda</h1>
+    <p class="role">Python Backend Engineer · FastAPI, PostgreSQL, M-Pesa</p>
+    <p class="status">Nairobi (UTC+3), open to remote roles</p>
+    <div class="hero-actions">
+      <a href="/cv.pdf" class="cta-button" download="John-Kagunda-CV.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+        Download CV
+      </a>
+      <a href="mailto:john@kagunda.dev" class="cta-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>
+        Email me
+      </a>
+      <a href="#latest-articles" class="cta-button secondary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-1.500v14c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500v-14c-3-.5-6 0-8 1.5zm0 0v14"/></svg>
+        Read my writing
+      </a>
+    </div>
   </div>
 </section>
 
@@ -47,17 +59,37 @@
   }
 
   .hero-content p {
-    font-size: 1.2rem;
     max-width: 650px;
-    margin: 0 auto 30px;
+    margin: 0 auto;
+    color: #fff;
+  }
+
+  .role {
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .hero-content p.status {
     font-style: italic;
+    margin-bottom: 30px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 16px;
   }
 
   .cta-button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
     background-color: var(--heading-color);
     color: var(--bg-color);
-    padding: 15px 35px;
+    padding: 12px 24px;
     font-family: "Lora", serif;
     font-weight: 700;
     text-decoration: none;
@@ -66,6 +98,20 @@
       background-color 0.3s ease,
       transform 0.2s ease;
     letter-spacing: 0.5px;
+  }
+
+  .cta-button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .cta-button.secondary {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #d4a76a;
   }
 
   .cta-button:hover {
