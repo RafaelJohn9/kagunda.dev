@@ -25,6 +25,8 @@ Imagine a friend who lives inside your WhatsApp. You text them "remind me about 
 
 That friend is **Raf**, and I built him over four months. This is the story of how, told from the record every software project keeps of itself (a log of every change ever made). You don't need to know anything about code to follow it. Whenever a technical word shows up, I'll explain it right there.
 
+I didn't plan for it to get complicated. I wanted a reminder bot. Then, somewhere along the way, Raf was given his own computer and allowed to edit his own code, and a small personal project suddenly needed to be taken seriously.
+
 One thing will repeat through the whole story: **every fix created the next problem.** That's not a flaw in the project. That's just what building something real feels like.
 
 ## Day One: A Personal Assistant
@@ -139,6 +141,9 @@ Looking back, four lessons kept repeating, and none of them need a computer scie
 - **Quiet is a feature.** Speaking only when tagged, and showing progress as tiny emoji, improved the experience more than any new ability did.
 - **Ask with words, protect with walls.** You can *ask* an AI to behave, but anything that must never happen, like a stranger getting control of the computer, has to be blocked by the system itself.
 - **A safety net lets you take bigger risks.** Without the tests, I would never have let Raf touch his own code.
+- **Not every problem needs AI.** A reminder for 8am is just an alarm clock. Using a plain scheduled task instead of the AI brain is cheaper, faster and never gets it wrong.
+
+I never set out to build a glass box, a flight simulator or a permissions system. Each one showed up because something real went wrong first, and that's how most good software gets its shape.
 
 One hundred and thirty-three changes later, Raf is less a chatbot than a small colleague who takes notes, watches the budget and sends the right sticker. The project (called *waagents*) is private for now. More soon, probably with a sticker.
 
